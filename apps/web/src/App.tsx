@@ -9,7 +9,8 @@ function App() {
       <div className='text-center'>
         <h1 className='text-4xl font-bold'>Get started</h1>
         <p className='mt-2 text-slate-600'>
-          Edit <code className='rounded bg-slate-200 px-1'>src/App.tsx</code> and save to test Hot Reload
+          Edit <code className='rounded bg-slate-200 px-1'>src/App.tsx</code> and save to test Hot
+          Reload
         </p>
       </div>
       <button
@@ -20,11 +21,24 @@ function App() {
         Count is {count}
       </button>
 
-      <Button onClick={() => { console.log("testing") }} className='text-white'>Zapisz</Button>
+      <Button
+        onClick={() => {
+          console.log('testing')
+        }}
+        className='text-white'
+      >
+        Zapisz
+      </Button>
       <Button variant='secondary'>Anuluj</Button>
-      <Button variant='ghost' size='sm'>Więcej</Button>
-      <Button variant='danger' disabled>Usuń</Button>
-      <Button size='lg' className='w-full text-yellow-50'>Kup teraz</Button>
+      <Button variant='ghost' size='sm'>
+        Więcej
+      </Button>
+      <Button variant='danger' disabled>
+        Usuń
+      </Button>
+      <Button size='lg' className='w-full text-yellow-50'>
+        Kup teraz
+      </Button>
     </main>
   )
 }
