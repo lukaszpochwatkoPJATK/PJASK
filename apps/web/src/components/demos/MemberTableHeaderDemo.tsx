@@ -1,3 +1,9 @@
+import { MemberTableHeader } from '../ui/MemberTableHeader'
+
 export function MemberTableHeaderDemo() {
-  return <p>MemberTableHeader - w trakcie</p>
+  return (
+    <div className='rounded-lg bg-bg-surface'>
+      <MemberTableHeader />
+    </div>
+  )
 }
