@@ -34,7 +34,7 @@ export function OverdueTaskList({ tasks, members, onRemind }: OverdueTaskListPro
         </p>
       )}
 
-      <ul className='flex flex-col'>
+      <ul className='flex flex-col divide-y divide-border-default'>
         {tasks.map((task) => {
           const member = members.find((m) => m.id === task.assigneeId)
           return (
