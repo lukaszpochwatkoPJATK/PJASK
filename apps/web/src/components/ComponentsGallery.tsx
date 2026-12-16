@@ -1,4 +1,5 @@
 import { AlertDemo } from './demos/AlertDemo'
+import { AppLayoutDemo } from './demos/AppLayoutDemo'
 import { AvatarDemo } from './demos/AvatarDemo'
 import { ButtonDemo } from './demos/ButtonDemo'
 import { CountBadgeDemo } from './demos/CountBadgeDemo'
@@ -60,6 +61,9 @@ export function ComponentsGallery() {
       <ProgressBarDemo />
 
       <h1>Komponenty złożone</h1>
+
+      <h2>AppLayout</h2>
+      <AppLayoutDemo />
 
       <h2>ProjectHeader</h2>
       <ProjectHeaderDemo />
