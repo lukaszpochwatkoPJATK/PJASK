@@ -1,3 +1,11 @@
+import { ProgressBar } from '../ui/ProgressBar'
+
 export function ProgressBarDemo() {
-  return <p>ProgressBar - w trakcie</p>
+  return (
+    <div className='flex max-w-100 flex-col gap-4'>
+      <ProgressBar value={0} />
+      <ProgressBar value={61} />
+      <ProgressBar value={100} />
+    </div>
+  )
 }
