@@ -1,3 +1,21 @@
 @layer base {
-  /* style */
+  body {
+    @apply bg-bg-canvas font-sans text-body-15 text-text-primary antialiased;
+  }
+
+  h1 {
+    @apply text-h1;
+  }
+
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  a {
+    @apply text-text-link underline-offset-2 hover:underline;
+  }
 }
