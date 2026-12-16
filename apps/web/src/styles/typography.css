@@ -1,3 +1,45 @@
 @theme {
-  /* zmienne */
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 2rem; /* 32px */
+  --text-display--line-height: 1.25; /* 40px */
+  --text-display--font-weight: 600;
+
+  --text-h1: 1.75rem; /* 28px */
+  --text-h1--line-height: 1.286; /* 36px */
+  --text-h1--font-weight: 600;
+
+  --text-h2: 1.125rem; /* 18px */
+  --text-h2--line-height: 1.444; /* 26px */
+  --text-h2--font-weight: 600;
+
+  --text-h3: 1rem; /* 16px */
+  --text-h3--line-height: 1.5; /* 24px */
+  --text-h3--font-weight: 500;
+
+  --text-body-15: 0.9375rem; /* 15px */
+  --text-body-15--line-height: 1.467; /* 22px */
+  --text-body-15--font-weight: 400;
+  --text-body-15-medium: 0.9375rem;
+  --text-body-15-medium--line-height: 1.467; /* 22px */
+  --text-body-15-medium--font-weight: 500;
+
+  --text-body-14: 0.875rem; /* 14px */
+  --text-body-14--line-height: 1.429; /* 20px */
+  --text-body-14--font-weight: 400;
+  --text-body-14-medium: 0.875rem;
+  --text-body-14-medium--line-height: 1.429; /* 20px */
+  --text-body-14-medium--font-weight: 500;
+
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 1.333; /* 16px */
+  --text-caption--font-weight: 400;
+  --text-caption-medium: 0.75rem;
+  --text-caption-medium--line-height: 1.333; /* 16px */
+  --text-caption-medium--font-weight: 500;
+
+  --text-overline: 0.6875rem; /* 11px */
+  --text-overline--line-height: 1.455; /* 16px */
+  --text-overline--font-weight: 600;
+  --text-overline--letter-spacing: 0.08em; /* 8% */
 }
