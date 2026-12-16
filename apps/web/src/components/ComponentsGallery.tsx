@@ -13,7 +13,9 @@ import { TextFieldDemo } from './demos/TextFieldDemo'
 
 export function ComponentsGallery() {
   return (
-    <section className='flex flex-col gap-8 p-8'>
+    <section className='mx-auto flex max-w-app flex-col gap-6 p-8'>
+      <h1>Galeria komponentów</h1>
+
       <h2>Icon</h2>
       <IconDemo />
 
