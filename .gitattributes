@@ -1,0 +1,21 @@
+# Jednolite końce wierszy w całym repo (LF) — dzięki temu
+# `core.autocrlf` na Windowsie nie psuje diffów ani `npm run check` (biome).
+* text=auto eol=lf
+
+# Pliki binarne — git nie zmienia ich zawartości
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp3 binary
+*.mp4 binary
+*.webm binary
+*.pdf binary
+*.zip binary
+*.fig binary
