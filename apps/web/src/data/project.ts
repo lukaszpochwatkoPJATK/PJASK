@@ -13,12 +13,6 @@ export const members: Member[] = [
   { id: 'm2', name: 'Kacper Wójcik', initials: 'KW', role: 'Projektant UI' },
   { id: 'm3', name: 'Ola Wiśniewska', initials: 'OW', role: 'Badaczka UX' },
   { id: 'm4', name: 'Marek Zieliński', initials: 'MZ', role: 'Dokumentacja' },
-  {
-    id: 'm5',
-    name: 'Małgorzata Żądło-Grzegorzewska-Szczęsna',
-    initials: 'MŻ',
-    role: '',
-  },
 ]
 
 export const tasks: Task[] = [
