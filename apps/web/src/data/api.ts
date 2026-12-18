@@ -17,12 +17,20 @@ export function getMe(): Member | undefined {
   return members.find((m) => m.isMe)
 }
 
+// Wariant ścieżki z Figmy P6-P10: wszystkie zadania zamknięte, projekt można oddać.
+// Włącza się adresem z ?zamkniete, np. http://localhost:5173/?zamkniete
+const allTasksClosed =
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('zamkniete')
+
 export function getTasks(): Task[] {
+  if (allTasksClosed) {
+    return tasks.map((t) => ({ ...t, status: 'done' }))
+  }
   return tasks
 }
 
 export function getMemberTasks(memberId: string): Task[] {
-  return tasks.filter((t) => t.assigneeId === memberId)
+  return getTasks().filter((t) => t.assigneeId === memberId)
 }
 
 export function isOverdue(task: Task): boolean {
@@ -31,7 +39,7 @@ export function isOverdue(task: Task): boolean {
 }
 
 export function getOverdueTasks(): Task[] {
-  return tasks.filter(isOverdue)
+  return getTasks().filter(isOverdue)
 }
 
 export function getFiles(): ProjectFile[] {

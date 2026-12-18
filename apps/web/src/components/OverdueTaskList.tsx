@@ -1,4 +1,5 @@
 import type { Member, Task } from '../types'
+import { Alert } from './ui/Alert'
 import { Avatar } from './ui/Avatar'
 import { Button } from './ui/Button'
 import { CountBadge } from './ui/CountBadge'
@@ -29,9 +30,9 @@ export function OverdueTaskList({ tasks, members, onRemind }: OverdueTaskListPro
       </div>
 
       {tasks.length === 0 && (
-        <p className='text-body-14 text-text-secondary'>
-          Brak zaległych zadań. Wszyscy są w terminie.
-        </p>
+        <Alert variant='success' title='Brak zaległych zadań' icon={<Icon name='check-circle' />}>
+          Wszyscy są w terminie.
+        </Alert>
       )}
 
       <ul className='flex flex-col divide-y divide-border-default'>
