@@ -37,4 +37,8 @@ export type Screen = 'overview' | 'members' | 'warning' | 'submit' | 'gallery'
 export type ScreenProps = {
   selectedId: string | null
   onNavigate: (screen: Screen, id?: string) => void
+  remindedIds: string[]
+  notice: string | null
+  onRemindSent: (memberId: string) => void
+  onCloseNotice: () => void
 }

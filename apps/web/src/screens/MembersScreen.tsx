@@ -1,9 +1,10 @@
 import { MemberTable } from '../components/MemberTable'
 import { ProjectHeader } from '../components/ProjectHeader'
+import { Toast } from '../components/Toast'
 import { getMembers, getProject, getTasks } from '../data/api'
 import type { ScreenProps } from '../types'
 
-export function MembersScreen({ onNavigate }: ScreenProps) {
+export function MembersScreen({ onNavigate, remindedIds, notice, onCloseNotice }: ScreenProps) {
   const project = getProject()
   const members = getMembers()
   const tasks = getTasks()
@@ -19,8 +20,14 @@ export function MembersScreen({ onNavigate }: ScreenProps) {
           openTaskCount={openTaskCount}
           onSelect={(screen) => onNavigate(screen)}
         />
-        <MemberTable members={members} tasks={tasks} onRemind={(id) => onNavigate('warning', id)} />
+        <MemberTable
+          members={members}
+          tasks={tasks}
+          remindedIds={remindedIds}
+          onRemind={(id) => onNavigate('warning', id)}
+        />
       </div>
+      {notice && <Toast message={notice} onClose={onCloseNotice} />}
     </main>
   )
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AppLayout } from './components/AppLayout'
-import { getMe, getMemberTasks } from './data/api'
+import { getMe, getMember, getMemberTasks } from './data/api'
 import { GalleryScreen } from './screens/GalleryScreen'
 import { MembersScreen } from './screens/MembersScreen'
 import { OverviewScreen } from './screens/OverviewScreen'
@@ -11,16 +11,32 @@ import type { Screen } from './types'
 function App() {
   const [screen, setScreen] = useState<Screen>('overview')
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [remindedIds, setRemindedIds] = useState<string[]>([])
+  const [notice, setNotice] = useState<string | null>(null)
 
   function navigate(next: Screen, id?: string) {
     setScreen(next)
+    setNotice(null)
     if (id) {
       setSelectedId(id)
     }
     window.scrollTo(0, 0)
   }
 
-  const screenProps = { selectedId, onNavigate: navigate }
+  function remindSent(memberId: string) {
+    setRemindedIds((ids) => (ids.includes(memberId) ? ids : [...ids, memberId]))
+    navigate('members')
+    setNotice(`Wysłano upomnienie: ${getMember(memberId)?.name ?? 'osoba'}`)
+  }
+
+  const screenProps = {
+    selectedId,
+    onNavigate: navigate,
+    remindedIds,
+    notice,
+    onRemindSent: remindSent,
+    onCloseNotice: () => setNotice(null),
+  }
   const me = getMe()
   const myOpenTaskCount = me ? getMemberTasks(me.id).filter((t) => t.status !== 'done').length : 0
 
