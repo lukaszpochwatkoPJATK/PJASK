@@ -11,10 +11,11 @@ import { StatusBadge } from './ui/StatusBadge'
 type MemberTableProps = {
   members: Member[]
   tasks: Task[]
+  remindedIds?: string[]
   onRemind: (memberId: string) => void
 }
 
-export function MemberTable({ members, tasks, onRemind }: MemberTableProps) {
+export function MemberTable({ members, tasks, remindedIds = [], onRemind }: MemberTableProps) {
   return (
     <section className='flex flex-col gap-4 rounded-lg bg-bg-surface p-6 shadow-card'>
       <div className='flex items-center gap-3'>
@@ -40,6 +41,7 @@ export function MemberTable({ members, tasks, onRemind }: MemberTableProps) {
               const done = own.filter((t) => t.status === 'done').length
               const late = own.filter(isOverdue).length
               const percent = own.length > 0 ? Math.round((done / own.length) * 100) : 0
+              const reminded = remindedIds.includes(member.id)
               return (
                 <li key={member.id} className='flex items-center gap-4 py-4'>
                   <Avatar initials={member.initials} />
@@ -61,7 +63,11 @@ export function MemberTable({ members, tasks, onRemind }: MemberTableProps) {
                     </span>
                   </div>
                   <div className='w-35'>
-                    {late > 0 ? (
+                    {reminded ? (
+                      <StatusBadge variant='neutral' icon={<Icon name='send' size='sm' />}>
+                        Upomniano dziś
+                      </StatusBadge>
+                    ) : late > 0 ? (
                       <StatusBadge variant='danger' icon={<Icon name='alert-circle' size='sm' />}>
                         {late} po terminie
                       </StatusBadge>
@@ -72,7 +78,7 @@ export function MemberTable({ members, tasks, onRemind }: MemberTableProps) {
                     )}
                   </div>
                   <div className='flex w-30.5 justify-end'>
-                    {late > 0 && (
+                    {late > 0 && !reminded && (
                       <Button
                         variant='secondary'
                         icon={<Icon name='send' />}

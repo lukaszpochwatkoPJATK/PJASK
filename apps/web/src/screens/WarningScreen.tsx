@@ -4,20 +4,21 @@ import { getMember, getMemberTasks, isOverdue } from '../data/api'
 import type { ScreenProps } from '../types'
 import { MembersScreen } from './MembersScreen'
 
-export function WarningScreen({ selectedId, onNavigate }: ScreenProps) {
+export function WarningScreen(props: ScreenProps) {
+  const { selectedId, onNavigate, onRemindSent } = props
   const member = selectedId ? getMember(selectedId) : undefined
   const task = member ? getMemberTasks(member.id).find(isOverdue) : undefined
 
   return (
     <>
-      <MembersScreen selectedId={selectedId} onNavigate={onNavigate} />
+      <MembersScreen {...props} notice={null} />
       <div className='fixed inset-0 z-10 flex items-center justify-center bg-bg-overlay/50 p-8'>
         {member ? (
           <WarningForm
             member={member}
             task={task}
             onCancel={() => onNavigate('members')}
-            onSend={() => onNavigate('members')}
+            onSend={(id) => onRemindSent(id)}
           />
         ) : (
           <section className='flex w-156 max-w-full flex-col gap-4 rounded-lg bg-bg-surface p-8 shadow-modal'>

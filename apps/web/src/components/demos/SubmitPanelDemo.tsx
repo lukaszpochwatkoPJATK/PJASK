@@ -18,7 +18,7 @@ export function SubmitPanelDemo() {
         project={getProject()}
         tasks={tasks.map((t) => ({ ...t, status: 'done' }))}
         members={getMembers()}
-        files={[]}
+        files={getFiles()}
         onShowTasks={() => console.log('otwarte zadania')}
         onDone={() => console.log('gotowe')}
       />

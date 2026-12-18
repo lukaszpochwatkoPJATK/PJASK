@@ -42,6 +42,7 @@ export function SubmitPanel({
 
   const doneCount = tasks.filter((t) => t.status === 'done').length
   const openCount = tasks.length - doneCount
+  const locked = openCount > 0
   const selectedFile = files.find((f) => f.id === selectedFileId)
   const nameOf = (id: string) => members.find((m) => m.id === id)?.name ?? 'Nieznana osoba'
 
@@ -126,9 +127,9 @@ export function SubmitPanel({
         </p>
       </div>
 
-      {openCount > 0 ? (
-        <Alert title='Nie wszystkie zadania są zamknięte' icon={<Icon name='lock' />}>
-          Zostały {openCount} otwarte zadania. Najlepiej najpierw je zamknąć.
+      {locked ? (
+        <Alert title='Projekt nie jest jeszcze gotowy do oddania' icon={<Icon name='lock' />}>
+          Najpierw trzeba zamknąć wszystkie zadania. Zostały {openCount} otwarte zadania.
         </Alert>
       ) : (
         <Alert
@@ -151,39 +152,41 @@ export function SubmitPanel({
         )}
       </div>
 
-      <fieldset className='flex flex-col gap-3'>
-        <legend className='mb-3 text-h3'>Wybierz wersję końcową</legend>
-        {files.length === 0 && (
-          <p className='text-body-14 text-text-secondary'>Nikt jeszcze nie dodał pliku.</p>
-        )}
-        {files.map((file) => (
-          <label
-            key={file.id}
-            className={`flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 ${
-              file.id === selectedFileId
-                ? 'border-border-focus bg-bg-subtle'
-                : 'border-border-default'
-            }`}
-          >
-            <input
-              type='radio'
-              name='final-version'
-              className='size-5 accent-action-primary'
-              checked={file.id === selectedFileId}
-              onChange={() => setSelectedFileId(file.id)}
-            />
-            <Icon name='file' className='text-text-secondary' />
-            <span className='flex min-w-0 flex-col'>
-              <span className='truncate text-body-14-medium'>{file.name}</span>
-              <span className='truncate text-caption text-text-secondary'>
-                {nameOf(file.addedById)} · {formatDate(file.addedAt)} · {formatSize(file.sizeMb)}
+      {!locked && (
+        <fieldset className='flex flex-col gap-3'>
+          <legend className='mb-3 text-h3'>Wybierz wersję końcową</legend>
+          {files.length === 0 && (
+            <p className='text-body-14 text-text-secondary'>Nikt jeszcze nie dodał pliku.</p>
+          )}
+          {files.map((file) => (
+            <label
+              key={file.id}
+              className={`flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 ${
+                file.id === selectedFileId
+                  ? 'border-border-focus bg-bg-subtle'
+                  : 'border-border-default'
+              }`}
+            >
+              <input
+                type='radio'
+                name='final-version'
+                className='size-5 accent-action-primary'
+                checked={file.id === selectedFileId}
+                onChange={() => setSelectedFileId(file.id)}
+              />
+              <Icon name='file' className='text-text-secondary' />
+              <span className='flex min-w-0 flex-col'>
+                <span className='truncate text-body-14-medium'>{file.name}</span>
+                <span className='truncate text-caption text-text-secondary'>
+                  {nameOf(file.addedById)} · {formatDate(file.addedAt)} · {formatSize(file.sizeMb)}
+                </span>
               </span>
-            </span>
-          </label>
-        ))}
-      </fieldset>
+            </label>
+          ))}
+        </fieldset>
+      )}
 
-      {triedSubmit && !selectedFile && (
+      {!locked && triedSubmit && !selectedFile && (
         <Alert
           variant='danger'
           title='Nie wybrano wersji końcowej'
@@ -194,10 +197,14 @@ export function SubmitPanel({
       )}
 
       <div className='flex gap-3'>
-        <Button icon={<Icon name='upload' />} onClick={submit} disabled={files.length === 0}>
+        <Button
+          icon={<Icon name={locked ? 'lock' : 'upload'} />}
+          onClick={submit}
+          disabled={locked || files.length === 0}
+        >
           Oddaj w Gakko
         </Button>
-        {openCount > 0 && (
+        {locked && (
           <Button variant='secondary' onClick={onShowTasks}>
             Zobacz otwarte zadania
           </Button>
