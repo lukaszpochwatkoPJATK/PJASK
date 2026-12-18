@@ -12,7 +12,7 @@ export function MembersScreen({ onNavigate, remindedIds, notice, onCloseNotice }
 
   return (
     <main className='px-12 py-8'>
-      <div className='mx-auto flex max-w-app flex-col gap-6'>
+      <div className='mx-auto flex w-full max-w-app flex-col gap-6 px-12'>
         <ProjectHeader
           project={project}
           active='members'

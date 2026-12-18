@@ -148,7 +148,7 @@ export function TokensGallery() {
 
       <h2>Szerokość treści</h2>
       <div className='w-full rounded-lg bg-bg-subtle p-4 text-caption text-text-secondary'>
-        max-w-app (1104px)
+        max-w-app (75rem = 1200px)
       </div>
     </section>
   )

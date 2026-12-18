@@ -4,5 +4,5 @@
   --shadow-modal: 0 12px 32px 0 rgb(49 55 82 / 0.2);
   --shadow-focus: 0 0 0 2px rgb(49 55 82);
 
-  --container-app: 69rem; /* 1104px */
+  --container-app: 75rem; /* 1200px — obszar treści z Figmy (Desktop/12 col) */
 }
